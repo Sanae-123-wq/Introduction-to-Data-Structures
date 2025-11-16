@@ -1,0 +1,61 @@
+ALGORITHME SumDistinctElements
+// This algorithm computes the sum of all elements that are unique across two sets.
+
+VAR
+    set1, set2 : ARRAY OF INTEGER
+    n1, n2 : INTEGER
+    i, j : INTEGER
+    sumDistinct : INTEGER
+    found : BOOLEAN
+
+BEGIN
+    // -------- Input first set --------
+    ECRIRE("Number of elements in the first set: ")
+    LIRE(n1)
+    set1 ← NOUVEAU TABLEAU[n1] DE INTEGER
+    POUR i DE 0 À n1-1 FAIRE
+        LIRE(set1[i])
+    FIN_POUR
+
+    // -------- Input second set --------
+    ECRIRE("Number of elements in the second set: ")
+    LIRE(n2)
+    set2 ← NOUVEAU TABLEAU[n2] DE INTEGER
+    POUR i DE 0 À n2-1 FAIRE
+        LIRE(set2[i])
+    FIN_POUR
+
+    // -------- Calculate sum of distinct elements --------
+    sumDistinct ← 0
+
+    // Add elements from set1 not in set2
+    POUR i DE 0 À n1-1 FAIRE
+        found ← FAUX
+        POUR j DE 0 À n2-1 FAIRE
+            SI set1[i] = set2[j] ALORS
+                found ← VRAI
+                SORTIR  // Exit inner loop if element found in set2
+            FIN_SI
+        FIN_POUR
+        SI NOT found ALORS
+            sumDistinct ← sumDistinct + set1[i]
+        FIN_SI
+    FIN_POUR
+
+    // Add elements from set2 not in set1
+    POUR i DE 0 À n2-1 FAIRE
+        found ← FAUX
+        POUR j DE 0 À n1-1 FAIRE
+            SI set2[i] = set1[j] ALORS
+                found ← VRAI
+                SORTIR
+            FIN_SI
+        FIN_POUR
+        SI NOT found ALORS
+            sumDistinct ← sumDistinct + set2[i]
+        FIN_SI
+    FIN_POUR
+
+    // -------- Output --------
+    ECRIRE("Sum of all distinct elements: ", sumDistinct)
+END

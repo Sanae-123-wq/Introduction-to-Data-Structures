@@ -1,0 +1,57 @@
+ALGORITHME VecteursOrthogonaux_Fonction
+// This algorithm calculates the dot product of vectors and checks if they are orthogonal.
+
+VAR
+    n, taille : INTEGER        // n = number of vector pairs, taille = dimension of vectors
+    i, j : INTEGER
+    v1, v2 : ARRAY OF REAL
+    ps : REAL
+    orthogonal : BOOLEAN
+
+// -------- Function to calculate dot product --------
+FONCTION dot_product(v1, v2 : ARRAY OF REAL; taille : INTEGER) : REAL
+VAR
+    i : INTEGER
+    resultat : REAL
+DEBUT
+    resultat ← 0
+    POUR i DE 0 À taille-1 FAIRE
+        resultat ← resultat + (v1[i] * v2[i])
+    FIN_POUR
+    RETOURNER resultat
+FIN_FONCTION
+
+DEBUT
+    // -------- Input --------
+    ECRIRE("Number of vector pairs: ")
+    LIRE(n)
+    ECRIRE("Dimension of vectors: ")
+    LIRE(taille)
+
+    POUR i DE 1 À n FAIRE
+        // Input vectors
+        v1 ← NOUVEAU TABLEAU[taille] DE REAL
+        v2 ← NOUVEAU TABLEAU[taille] DE REAL
+        
+        ECRIRE("Enter elements of vector 1 for pair ", i, ":")
+        POUR j DE 0 À taille-1 FAIRE
+            LIRE(v1[j])
+        FIN_POUR
+
+        ECRIRE("Enter elements of vector 2 for pair ", i, ":")
+        POUR j DE 0 À taille-1 FAIRE
+            LIRE(v2[j])
+        FIN_POUR
+
+        // Calculate dot product using function
+        ps ← dot_product(v1, v2, taille)
+
+        // Check orthogonality
+        orthogonal ← (ps = 0)
+        SI orthogonal ALORS
+            ECRIRE("Vectors of pair ", i, " are orthogonal.")
+        SINON
+            ECRIRE("Vectors of pair ", i, " are NOT orthogonal.")
+        FIN_SI
+    FIN_POUR
+FIN

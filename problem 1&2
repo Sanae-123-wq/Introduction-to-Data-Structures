@@ -1,0 +1,119 @@
+ALGORITHME Combined_Problems
+// This algorithm solves two problems:
+// 1. Sum of all distinct elements from two sets.
+// 2. Checking if pairs of vectors are orthogonal using a dot product function.
+
+VAR
+    // Problem 1 variables
+    set1, set2 : ARRAY OF INTEGER
+    n1, n2 : INTEGER
+    i, j : INTEGER
+    sumDistinct : INTEGER
+    found : BOOLEAN
+
+    // Problem 2 variables
+    n, taille : INTEGER
+    v1, v2 : ARRAY OF REAL
+    ps : REAL
+    orthogonaux : BOOLEAN
+
+// ---------------- Problem 2 -------------------
+// Function to calculate dot product of two vectors
+FONCTION dot_function(v1, v2 : ARRAY OF REAL; taille : INTEGER) : REAL
+VAR
+    i : INTEGER
+    resultat : REAL
+BEGIN
+    resultat ← 0
+    POUR i DE 0 À taille-1 FAIRE
+        resultat ← resultat + (v1[i] * v2[i])
+    FIN_POUR
+    RETOURNER resultat
+FIN_FONCTION
+
+BEGIN
+    // -------- Problem 1: Sum of distinct elements --------
+    ECRIRE("Nombre d'éléments dans le premier ensemble : ")
+    LIRE(n1)
+    set1 ← NOUVEAU TABLEAU[n1] DE INTEGER
+
+    POUR i DE 0 À n1-1 FAIRE
+        LIRE(set1[i])
+    FIN_POUR
+
+    ECRIRE("Nombre d'éléments dans le deuxième ensemble : ")
+    LIRE(n2)
+    set2 ← NOUVEAU TABLEAU[n2] DE INTEGER
+
+    POUR i DE 0 À n2-1 FAIRE
+        LIRE(set2[i])
+    FIN_POUR
+
+    // Initialize sum
+    sumDistinct ← 0
+
+    // Add elements from set1 not in set2
+    POUR i DE 0 À n1-1 FAIRE
+        found ← FAUX
+        POUR j DE 0 À n2-1 FAIRE
+            SI set1[i] = set2[j] ALORS
+                found ← VRAI
+                SORTIR
+            FIN_SI
+        FIN_POUR
+        SI NOT found ALORS
+            sumDistinct ← sumDistinct + set1[i]
+        FIN_SI
+    FIN_POUR
+
+    // Add elements from set2 not in set1
+    POUR i DE 0 À n2-1 FAIRE
+        found ← FAUX
+        POUR j DE 0 À n1-1 FAIRE
+            SI set2[i] = set1[j] ALORS
+                found ← VRAI
+                SORTIR
+            FIN_SI
+        FIN_POUR
+        SI NOT found ALORS
+            sumDistinct ← sumDistinct + set2[i]
+        FIN_SI
+    FIN_POUR
+
+    ECRIRE("Somme des éléments distincts : ", sumDistinct)
+
+    // -------- Problem 2: Orthogonal vectors --------
+    ECRIRE("Nombre de couples de vecteurs : ")
+    LIRE(n)
+    ECRIRE("Dimension des vecteurs : ")
+    LIRE(taille)
+
+    POUR i DE 1 À n FAIRE
+        v1 ← NOUVEAU TABLEAU[taille] DE REAL
+        v2 ← NOUVEAU TABLEAU[taille] DE REAL
+
+        // Read first vector
+        ECRIRE("Entrez les composantes du vecteur v1 du couple ", i, " : ")
+        POUR j DE 0 À taille-1 FAIRE
+            LIRE(v1[j])
+        FIN_POUR
+
+        // Read second vector
+        ECRIRE("Entrez les composantes du vecteur v2 du couple ", i, " : ")
+        POUR j DE 0 À taille-1 FAIRE
+            LIRE(v2[j])
+        FIN_POUR
+
+        // Compute dot product
+        ps ← dot_function(v1, v2, taille)
+
+        // Check orthogonality
+        orthogonaux ← (ps = 0)
+
+        SI orthogonaux ALORS
+            ECRIRE("Les vecteurs du couple ", i, " sont orthogonaux")
+        SINON
+            ECRIRE("Les vecteurs du couple ", i, " ne sont pas orthogonaux")
+        FIN_SI
+    FIN_POUR
+END
